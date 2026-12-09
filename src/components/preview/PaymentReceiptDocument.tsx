@@ -135,11 +135,10 @@ export const PaymentReceiptDocument: React.FC<PaymentReceiptDocumentProps> = ({
               <div className="text-secondary leading-tight text-[10.5px]">
                 {client.billingAddress || '[Billing Address]'}
               </div>
-              {client.city && (
+              {(client.city || client.state || client.pincode) && (
                 <div className="text-secondary leading-tight text-[10.5px]">
-                  {client.city}
-                  {client.state ? `, ${client.state}` : ''}
-                  {client.pincode ? ` - ${client.pincode}` : ''}
+                  {[client.city, client.state].filter(Boolean).join(', ')}
+                  {client.pincode ? `${client.city || client.state ? ' - ' : ''}${client.pincode}` : ''}
                 </div>
               )}
             </div>
@@ -149,9 +148,19 @@ export const PaymentReceiptDocument: React.FC<PaymentReceiptDocumentProps> = ({
                   GSTIN: <b className="text-primary font-mono">{client.gstin}</b>
                 </div>
               )}
-              {client.email && (
+              {(client.email || client.phone) && (
                 <div>
-                  Email: <b className="text-primary">{client.email}</b>
+                  {client.email && (
+                    <>
+                      Email: <b className="text-primary">{client.email}</b>
+                    </>
+                  )}
+                  {client.email && client.phone && ' | '}
+                  {client.phone && (
+                    <>
+                      Phone: <b className="text-primary">{client.phone}</b>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -288,7 +297,7 @@ export const PaymentReceiptDocument: React.FC<PaymentReceiptDocumentProps> = ({
             <div className="flex-1 border border-line rounded-xs p-2.5 bg-white text-[9.5px] leading-relaxed text-secondary">
               <ul className="list-disc pl-3.5 space-y-1 m-0">
                 {termsAndConditions && termsAndConditions.length > 0 ? (
-                  termsAndConditions.slice(0, 3).map((term, i) => <li key={i}>{term}</li>)
+                  termsAndConditions.map((term, i) => <li key={i}>{term}</li>)
                 ) : (
                   <>
                     <li>This is an electronically generated receipt for payment received.</li>

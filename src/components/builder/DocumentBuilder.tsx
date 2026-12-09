@@ -6,11 +6,12 @@ import { ClientForm } from './ClientForm';
 import { ItemEditor } from './ItemEditor';
 import { TaxEditor } from './TaxEditor';
 import { PaymentTermsEditor } from './PaymentTermsEditor';
+import { TermsListEditor } from './TermsListEditor';
 import { LivePreview } from '../preview/LivePreview';
 import { FormErrors, validateDocumentForm } from '../../utils/validator';
 import { ServicePackage } from '../../types/package';
 import { calculateTaxTotals } from '../../utils/taxCalculator';
-import { ChevronDown, ChevronUp, FileText, UserCheck, Package, ListOrdered, Percent, CreditCard, Save, Eye, Edit3, Lock, Columns } from 'lucide-react';
+import { ChevronDown, ChevronUp, FileText, UserCheck, Package, ListOrdered, Percent, CreditCard, Save, Eye, Edit3, Lock, Columns, ScrollText } from 'lucide-react';
 
 interface BuilderProps {
   document: DocumentData;
@@ -41,6 +42,7 @@ export const DocumentBuilder: React.FC<BuilderProps> = ({
     items: true,
     tax: true,
     payment: true,
+    termsAndConditions: false,
   });
 
   const toggleSection = (section: string) => {
@@ -669,6 +671,32 @@ export const DocumentBuilder: React.FC<BuilderProps> = ({
             )}
           </div>
         )}
+
+        {/* SECTION 7: TERMS & CONDITIONS */}
+        <div className="bg-surface rounded-md border border-line shadow-subtle overflow-hidden">
+          <div
+            onClick={() => toggleSection('termsAndConditions')}
+            className="p-3 bg-surface border-b border-line flex items-center justify-between cursor-pointer hover:bg-page transition-colors"
+          >
+            <div className="flex items-center gap-2">
+              <ScrollText className="w-3.5 h-3.5 text-brand" />
+              <span className="font-bold text-[11px] text-primary uppercase tracking-wider">
+                Terms & Conditions ({doc.termsAndConditions?.length ?? 0})
+              </span>
+            </div>
+            {openSections.termsAndConditions ? <ChevronUp className="w-3.5 h-3.5 text-secondary" /> : <ChevronDown className="w-3.5 h-3.5 text-secondary" />}
+          </div>
+
+          {openSections.termsAndConditions && (
+            <div className="p-3.5">
+              <TermsListEditor
+                terms={doc.termsAndConditions || []}
+                onChange={terms => updateField('termsAndConditions', terms)}
+                placeholder="Add custom term or condition for this document..."
+              />
+            </div>
+          )}
+        </div>
 
         {/* SAVE & SUBMIT */}
         <div className="pt-1">

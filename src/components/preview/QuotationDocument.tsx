@@ -137,11 +137,10 @@ export const QuotationDocument: React.FC<QuotationDocumentProps> = ({
               <div className="text-secondary leading-tight text-[10.5px]">
                 {client.billingAddress || '[Billing Address]'}
               </div>
-              {client.city && (
+              {(client.city || client.state || client.pincode) && (
                 <div className="text-secondary leading-tight text-[10.5px]">
-                  {client.city}
-                  {client.state ? `, ${client.state}` : ''}
-                  {client.pincode ? ` - ${client.pincode}` : ''}
+                  {[client.city, client.state].filter(Boolean).join(', ')}
+                  {client.pincode ? `${client.city || client.state ? ' - ' : ''}${client.pincode}` : ''}
                 </div>
               )}
             </div>
@@ -164,6 +163,21 @@ export const QuotationDocument: React.FC<QuotationDocumentProps> = ({
               {client.placeOfSupply && (
                 <div>
                   Place of Supply: <b className="text-primary">{client.placeOfSupply}</b>
+                </div>
+              )}
+              {(client.email || client.phone) && (
+                <div>
+                  {client.email && (
+                    <>
+                      Email: <b className="text-primary">{client.email}</b>
+                    </>
+                  )}
+                  {client.email && client.phone && ' | '}
+                  {client.phone && (
+                    <>
+                      Phone: <b className="text-primary">{client.phone}</b>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -343,7 +357,7 @@ export const QuotationDocument: React.FC<QuotationDocumentProps> = ({
             </div>
             <div className="flex-1 border border-line rounded-xs p-2.5 bg-white text-[9.5px] leading-relaxed text-secondary">
               <ul className="list-disc pl-3.5 space-y-1 m-0">
-                {termsAndConditions.slice(0, 4).map((term, i) => (
+                {termsAndConditions.map((term, i) => (
                   <li key={i}>{term}</li>
                 ))}
               </ul>

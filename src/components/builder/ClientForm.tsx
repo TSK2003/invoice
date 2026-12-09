@@ -141,6 +141,20 @@ export const ClientForm: React.FC<ClientFormProps> = ({
         />
       </div>
 
+      {/* Pincode */}
+      <div>
+        <label className="block text-[11px] font-semibold text-secondary mb-1">Area Pincode</label>
+        <input
+          type="text"
+          inputMode="numeric"
+          maxLength={10}
+          placeholder="e.g. 600032"
+          value={client.pincode}
+          onChange={e => onChange('pincode', e.target.value)}
+          className="w-full h-9 px-3 border border-line rounded-sm bg-surface text-primary text-xs font-mono focus:border-brand"
+        />
+      </div>
+
       {/* State Code */}
       <div>
         <label className="block text-[11px] font-semibold text-secondary mb-1">State Code (GST)</label>
@@ -166,7 +180,7 @@ export const ClientForm: React.FC<ClientFormProps> = ({
       </div>
 
       {/* Place of Supply */}
-      <div className="sm:col-span-2">
+      <div>
         <label className="block text-[11px] font-semibold text-secondary mb-1">Place of Supply</label>
         <input
           type="text"
